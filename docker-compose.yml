@@ -1,0 +1,25 @@
+services:
+  pft-sglang:
+    image: agtipft/pft-sglang:latest
+    pull_policy: never
+
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+    environment:
+      - HOST=0.0.0.0
+      - PORT=30000
+      - MODEL_NAME=${MODEL_NAME}
+      - TRUST_REMOTE_CODE=true
+      - HF_TOKEN=${HF_TOKEN}
+
+    ports:
+      - "30000:30000"
+
+    volumes:
+      - ./data/runpod-volume:/runpod-volume
